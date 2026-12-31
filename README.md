@@ -32,6 +32,10 @@ Bring local notices, new shops, roadworks and upcoming events together within a 
 - **90 px illustrated day/night SVG header** with light/dark theme support
 - **22 languages** with English inline and 21 lazy-loaded translation bundles
 
+## Prerequisites
+
+- Home Assistant 2024.1.0 or newer.
+
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
@@ -72,6 +76,10 @@ illustration_theme: auto # auto | day | night
 | Feed | Radar | Calendar | Mini |
 | --- | --- | --- | --- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/feed-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/feed.png" alt="Neighbourhood feed" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/radar-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/radar.png" alt="Neighbourhood radar" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/calendar-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/calendar.png" alt="Neighbourhood calendar" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/mini-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/mini.png" alt="Neighbourhood mini" width="200"></picture> |
+
+## How it works
+
+Items are filtered by the configured radius (km) and optional category buttons (`All`, `Notices`, `Shops`, `Roadworks`, `Events`). Unchanged `hass` updates are skipped before redrawing.
 
 ## Development
 
