@@ -1,0 +1,23 @@
+{
+  "name": "ha-neighbourhood-card",
+  "version": "1.0.0",
+  "description": "Home Assistant Lovelace card bringing local notices, new shops, roadworks and events together within a radius",
+  "type": "module",
+  "main": "dist/neighbourhood-card.js",
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/minify.mjs",
+    "check": "npm run build && node --check dist/neighbourhood-card.js",
+    "pretest": "npm run build",
+    "test": "node --test test/*.test.mjs",
+    "screenshots": "npm run build && node scripts/screenshots.mjs"
+  },
+  "keywords": ["home-assistant", "lovelace", "custom-card", "neighbourhood", "local"],
+  "license": "MIT",
+  "devDependencies": {
+    "@mdi/js": "^7.4.47",
+    "acorn": "^8.19.2",
+    "css-tree": "^3.2.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1"
+  }
+}
