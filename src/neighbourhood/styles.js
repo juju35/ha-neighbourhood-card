@@ -102,4 +102,14 @@ button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent);
   .banner .scene { display: none; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* What moves in the header. « animations: false » stops it too (card-picker.js). */
+/* Drawn by the animation alone: nothing of it shows when the card is still. */
+.scene .halo { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes flutter { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.6deg); } }
+  @keyframes blink { 0%, 45%, 100% { opacity: 1; } 50%, 95% { opacity: 0; } }
+  .scene .poster { animation: flutter 3.2s ease-in-out infinite; }
+  .scene .blink, .scene .halo { animation: blink 1.6s linear infinite; }
+}
 `;

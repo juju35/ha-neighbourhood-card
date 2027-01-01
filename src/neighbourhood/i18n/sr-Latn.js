@@ -12,6 +12,7 @@ export default {
   "ed_title": "Naslov",
   "ed_layout": "Raspored",
   "ed_radius_km": "Radijus (km)",
+  "ed_animations": "Animacije",
   "ed_illustration": "Prikaži ilustraciju",
   "ed_illustration_theme": "Tema ilustracije",
   "ed_zoom": "Dugme za detalje",

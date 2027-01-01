@@ -12,6 +12,7 @@ export default {
   "ed_title": "Titel",
   "ed_layout": "Indeling",
   "ed_radius_km": "Straal (km)",
+  "ed_animations": "Animaties",
   "ed_illustration": "Illustratie tonen",
   "ed_illustration_theme": "Illustratiethema",
   "ed_zoom": "Detailknop",

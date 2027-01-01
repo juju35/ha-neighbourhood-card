@@ -12,6 +12,7 @@ export default {
   "ed_title": "Název",
   "ed_layout": "Rozvržení",
   "ed_radius_km": "Okruh (km)",
+  "ed_animations": "Animace",
   "ed_illustration": "Zobrazit ilustraci",
   "ed_illustration_theme": "Téma ilustrace",
   "ed_zoom": "Tlačítko podrobností",

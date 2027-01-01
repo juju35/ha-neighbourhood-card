@@ -12,6 +12,7 @@ export default {
   "ed_title": "Tytuł",
   "ed_layout": "Układ",
   "ed_radius_km": "Promień (km)",
+  "ed_animations": "Animacje",
   "ed_illustration": "Pokaż ilustrację",
   "ed_illustration_theme": "Motyw ilustracji",
   "ed_zoom": "Przycisk szczegółów",

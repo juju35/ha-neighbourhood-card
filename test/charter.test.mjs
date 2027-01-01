@@ -60,3 +60,9 @@ test("the scene is never enlarged: on a wide card, its background goes on to the
   assert.match(mod.NB_CSS, /\.banner \.scene \{[^}]*width: max\(100%, 520px\)/);
   assert.equal(distCode.includes("xMaxYMax slice"), false);
 });
+
+test("the lamp only blinks while there are roadworks", () => {
+  const scene = (state) => neighbourhoodScene({ night: false, uid: "t1", ...state });
+  assert.ok(scene({ categories: ["events", "roadworks"] }).includes('class="blink"'));
+  assert.ok(!scene({ categories: ["events"] }).includes('class="blink"'));
+});

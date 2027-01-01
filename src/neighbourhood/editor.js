@@ -3,6 +3,7 @@ import { words } from "./base.js";
 const EDITOR_DEFAULTS = {
   layout: "feed",
   illustration: true,
+  animations: true,
   illustration_theme: "auto",
   radius_km: 2,
   zoom: true,
@@ -53,6 +54,7 @@ export class NeighbourhoodCardEditor extends HTMLElement {
       select("layout", ["feed", "radar", "calendar"], "layout_"),
       { name: "radius_km", selector: { number: { min: 0.2, max: 50, step: 0.1 } } },
       { name: "illustration", selector: { boolean: {} } },
+      { name: "animations", selector: { boolean: {} } },
       select("illustration_theme", ["auto", "day", "night"], "theme_"),
       ...(this.mini ? [{ name: "zoom", selector: { boolean: {} } }] : []),
     ];

@@ -125,6 +125,7 @@ items:
 | `radius_km` | both | `2` | Radius around home, in kilometres |
 | `items` | both | — | **YAML only.** What to show (see below) |
 | `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `animations` | both | `true` | The posters of the board flutter under their pin, and the lamp of the barrier blinks while there are roadworks. `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
 | `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it) |
 
@@ -138,6 +139,14 @@ items:
 | `date`, `detail` | — | Shown as written |
 
 ## Screenshots
+
+### Animations
+
+The posters flutter under their pin, the lamp blinks while there are roadworks:
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/posters.gif" alt="the posters flutter under their pin, the lamp blinks while there are roadworks, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/posters-dark.gif" alt="the posters flutter under their pin, the lamp blinks while there are roadworks, dark" width="380"> |
 
 ### Neighbourhood
 

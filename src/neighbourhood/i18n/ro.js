@@ -12,6 +12,7 @@ export default {
   "ed_title": "Titlu",
   "ed_layout": "Aspect",
   "ed_radius_km": "Rază (km)",
+  "ed_animations": "Animații",
   "ed_illustration": "Afișează ilustrația",
   "ed_illustration_theme": "Tema ilustrației",
   "ed_zoom": "Buton de detalii",
