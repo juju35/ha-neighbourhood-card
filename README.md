@@ -21,20 +21,37 @@ Bring local notices, new shops, roadworks and upcoming events together within a 
 
 | Card | Type | What it shows |
 |---|---|---|
-| Neighbourhood | `custom:neighbourhood-card` | Full card with three layouts: `feed`, `radar`, `calendar` |
-| Neighbourhood Mini | `custom:neighbourhood-mini-card` | Compact 90 px illustrated header with expandable zoom button |
+| Neighbourhood | `custom:neighbourhood-card` | The illustrated header, then one of three layouts: `feed`, `radar`, `calendar` |
+| Neighbourhood Mini | `custom:neighbourhood-mini-card` | The header alone; a button unfolds the full card |
 
 ## Features
 
-- **Three layouts**: `feed`, `radar`, `calendar`
-- **Mini card** (`custom:neighbourhood-mini-card`) with expandable `.zoom` toggle
-- **Visual editor** for title, layout, illustration theme, and mini card behavior
-- **90 px illustrated day/night SVG header** with light/dark theme support
-- **22 languages** with English inline and 21 lazy-loaded translation bundles
+- **Four categories**: notices, shops, roadworks and events
+- **Only what is near**: what lies beyond the radius is left out
+- Visual editor for both cards
+- Light and dark themes
+- 22 languages, those of Home Assistant; English is used for the others
+- No external dependency: the scenes and the icons are drawn in SVG
+
+### Neighbourhood
+
+- **Feed (`feed`)**: Everything within the radius, the nearest first, with filters by category.
+- **Radar (`radar`)**: Every category together, without the filters.
+- **Dates (`calendar`)**: The same with their dates.
+
+### Neighbourhood Mini
+
+- The same header, alone, 90 px high
+- A detail button that unfolds the full card, and folds it back
+
+## Supported integrations
+
+None is needed: everything is written in the options of the card.
 
 ## Prerequisites
 
-- Home Assistant 2024.1.0 or newer.
+- Home Assistant 2024.8.0 or newer.
+- Nothing else is required: the card reads no entity and no service, its items are written in the options.
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -64,36 +81,97 @@ Or manually:
 
 ## Configuration
 
+### Visual editor
+
+Both cards have a visual editor. The options marked **YAML only** below are written in the code editor.
+
+### Minimal
+
 ```yaml
 type: custom:neighbourhood-card
-layout: feed # feed | radar | calendar
-illustration: true
-illustration_theme: auto # auto | day | night
 ```
+
+### Full example
+
+```yaml
+type: custom:neighbourhood-card
+layout: feed
+radius_km: 2.5
+items:
+  - title: Maple Avenue closed
+    category: roadworks
+    distance_km: 0.5
+    date: Tue–Thu
+    detail: Water main repair
+  - title: Corner Bookshop
+    category: shops
+    distance_km: 0.9
+    date: Open now
+    detail: Independent books
+  - title: Night Market
+    category: events
+    distance_km: 1.6
+    date: Fri 18:00
+    detail: Canal promenade
+```
+
+### Options reference
+
+| Option | Card | Default | Description |
+|---|---|---|---|
+| `title` | both | `Neighbourhood` | Title of the card |
+| `layout` | both | `feed` | `feed`, `radar` or `calendar` |
+| `radius_km` | both | `2` | Radius around home, in kilometres |
+| `items` | both | — | **YAML only.** What to show (see below) |
+| `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
+| `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it) |
+
+### Keys of an item (`items`)
+
+| Key | Default | Description |
+|---|---|---|
+| `title` | — | Title |
+| `category` | `notices` | `notices`, `shops`, `roadworks` or `events` |
+| `distance_km` | — | Distance; without it, the item is always shown |
+| `date`, `detail` | — | Shown as written |
 
 ## Screenshots
 
-| Feed | Radar | Calendar | Mini |
-| --- | --- | --- | --- |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/feed-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/feed.png" alt="Neighbourhood feed" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/radar-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/radar.png" alt="Neighbourhood radar" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/calendar-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/calendar.png" alt="Neighbourhood calendar" width="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/mini-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/mini.png" alt="Neighbourhood mini" width="200"></picture> |
+### Neighbourhood
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/feed.png" alt="Neighbourhood, feed, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/feed-dark.png" alt="Neighbourhood, feed, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/radar.png" alt="Neighbourhood, radar, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/radar-dark.png" alt="Neighbourhood, radar, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/calendar.png" alt="Neighbourhood, dates, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/calendar-dark.png" alt="Neighbourhood, dates, dark" width="380"> |
+
+### Neighbourhood Mini
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/mini.png" alt="Neighbourhood Mini, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-neighbourhood-card/main/screenshots/mini-dark.png" alt="Neighbourhood Mini, dark" width="380"> |
 
 ## How it works
 
-Items are filtered by the configured radius (km) and optional category buttons (`All`, `Notices`, `Shops`, `Roadworks`, `Events`). Unchanged `hass` updates are skipped before redrawing.
+The items are sorted by distance, and those without one come last.
+
+The card is redrawn only when something it shows has changed: the other updates of Home Assistant cost nothing, and the page never scrolls by itself.
 
 ## Development
 
 ```bash
 npm ci
+npm run build
 npm run check
 npm test
 ```
 
-Screenshots are generated automatically by the **Screenshots** workflow via `npm run screenshots`.
+The screenshots are rendered by the **Screenshots** workflow (`npm run screenshots`): do not commit them by hand.
 
 ### Releasing
 
-1. Bump `version` in `package.json` (and `package-lock.json`)
+1. Bump `version` in `package.json` and run `npm install` for `package-lock.json`
 2. Add a `## <version> - <date>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-neighbourhood-card/blob/main/CHANGELOG.md)
 3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`)
 
