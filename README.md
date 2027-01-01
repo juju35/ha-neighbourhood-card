@@ -42,7 +42,7 @@ Bring local notices, new shops, roadworks and upcoming events together within a 
 ### Neighbourhood Mini
 
 - The same header, alone, 90 px high
-- A detail button that unfolds the full card, and folds it back
+- A detail button that unfolds the full card, and folds it back, as does a click anywhere else
 
 ## Supported integrations
 
