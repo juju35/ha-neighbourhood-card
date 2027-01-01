@@ -12,6 +12,7 @@ export default {
   "ed_title": "Título",
   "ed_layout": "Diseño",
   "ed_radius_km": "Radio (km)",
+  "ed_animations": "Animaciones",
   "ed_illustration": "Mostrar ilustración",
   "ed_illustration_theme": "Tema de ilustración",
   "ed_zoom": "Botón de detalle",

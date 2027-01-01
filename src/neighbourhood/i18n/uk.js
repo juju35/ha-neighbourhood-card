@@ -12,6 +12,7 @@ export default {
   "ed_title": "Заголовок",
   "ed_layout": "Макет",
   "ed_radius_km": "Радіус (км)",
+  "ed_animations": "Анімації",
   "ed_illustration": "Показати ілюстрацію",
   "ed_illustration_theme": "Тема ілюстрації",
   "ed_zoom": "Кнопка деталей",

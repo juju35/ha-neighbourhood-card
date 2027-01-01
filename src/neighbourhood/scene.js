@@ -23,8 +23,8 @@ const drawNeighbourhood = ({ night, categories }) => {
   const board = shadow(0, 0, 70, 0.28) + planks(-66, -72, 7, 72, 2, ["#8a5a33", "#96653c", "#6a4325"]) + planks(59, -72, 7, 72, 2, ["#8a5a33", "#96653c", "#6a4325"]) +
     shape("M-76-69L0-82L76-69V-64L0-76.6L-76-64Z", "#a5523a") + line(times(18, (i) => `M${-72 + i * 8.4} ${round(-69.4 + (i < 9 ? -1.43 * i : -1.43 * (17 - i)) + 1)}v4.6`), "#7c3a26", 0.5) +
     rect(-59, -63, 118, 50, "#6a4325") + rect(-57, -61, 114, 46, "#cfa56e") + times(60, () => disc(rnd(-55, 55), rnd(-59, -17), 0.45, "#a97f4c"));
-  const pinned = (x, y, w, h, c, rot, body, pc = "#d23b2e") => place(x, y, rect(0.8, 1.2, w, h, "#4a3017", 0.5, 'opacity=".35"') +
-    rect(0, 0, w, h, c, 0.5) + body + disc(w / 2, 1.4, 1.5, pc) + disc(w / 2 - 0.5, 0.9, 0.5, "#ffffff"), 1, rot);
+  const pinned = (x, y, w, h, c, rot, body, pc = "#d23b2e") => place(x, y, `<g class="poster" style="transform-origin:${w / 2}px 1.4px;animation-delay:${-((x + 60) % 7) / 2}s">` + rect(0.8, 1.2, w, h, "#4a3017", 0.5, 'opacity=".35"') +
+    rect(0, 0, w, h, c, 0.5) + body + disc(w / 2, 1.4, 1.5, pc) + disc(w / 2 - 0.5, 0.9, 0.5, "#ffffff") + "</g>", 1, rot);
   const has = (category) => categories.includes(category);
   const posters = [
     ["events", () => pinned(-53, -58, 30, 39, "#fffdf5", -2, rect(3, 5, 24, 13, "#2f5d8a") + shape("M3 18L10 9L16 14L21 8L27 18Z", "#f0c95a") +
@@ -49,7 +49,7 @@ const drawNeighbourhood = ({ night, categories }) => {
     awning(-24, -40, 48, "#2f7a5a", "#fff6e6");
   const barrier = place(484, 82, shadow(0, 0, 13) + line("M-10 0V-18M10 0V-18M-14 0h8M6 0h8", "#4a525c", 1.8) +
     rect(-15, -21, 30, 8, "#fff6e6", 1) + times(4, (i) => shape(`M${-14 + i * 8}-13L${-9.6 + i * 8}-21h4L${-10 + i * 8}-13Z`, "#d9482f")) +
-    disc(0, -23.4, 2.6, "#f0a53c"));
+    disc(0, -23.4, 2.6, "#8a5a1c") + `<g class="halo">${disc(0, -23.4, 6.5, "#f0a53c", 'opacity=".35"')}</g><g class="blink">${disc(0, -23.4, 2.6, "#f0a53c")}</g>`);
   return {
     sky: ["#c5e4f0", "#f7eed9"],
     back: cloud(330, 11, 0.55) + cloud(506, 12, 0.5) + shape("M0 64Q140 50 290 58T520 54V84H0Z", "#b5cfa8") + times(19, (i) => { const h = 20 +
@@ -59,7 +59,7 @@ const drawNeighbourhood = ({ night, categories }) => {
     front: tree(500, 82, 54, AUTUMN) + place(402, 82, board) + place(402, 82, posters) + `<g class="wide">${place(298, 82, stall)}</g>` +
       (has("roadworks") ? barrier : ""),
     ground: paving("#b6a994", "#8c806c"),
-    glow: night ? moon(276, 12) + (has("roadworks") ? disc(484, 58.6, 2.4, "#ffb13c") : "") + rect(217, 62, 3.4, 4.4, "#ffd98a") +
+    glow: night ? moon(276, 12) + (has("roadworks") ? `<g class="halo">${disc(484, 58.6, 7, "#ffb13c", 'opacity=".3"')}</g><g class="blink">${disc(484, 58.6, 2.4, "#ffb13c")}</g>` : "") + rect(217, 62, 3.4, 4.4, "#ffd98a") +
       rect(240.6, 50, 3.4, 4.4, "#ffd98a") : "",
   };
 };

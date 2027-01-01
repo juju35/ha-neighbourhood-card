@@ -12,6 +12,7 @@ export default {
   "ed_title": "Cím",
   "ed_layout": "Elrendezés",
   "ed_radius_km": "Sugár (km)",
+  "ed_animations": "Animációk",
   "ed_illustration": "Illusztráció megjelenítése",
   "ed_illustration_theme": "Illusztráció téma",
   "ed_zoom": "Részletek gomb",

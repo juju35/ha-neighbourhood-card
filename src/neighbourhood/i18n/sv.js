@@ -12,6 +12,7 @@ export default {
   "ed_title": "Titel",
   "ed_layout": "Layout",
   "ed_radius_km": "Radie (km)",
+  "ed_animations": "Animationer",
   "ed_illustration": "Visa illustration",
   "ed_illustration_theme": "Illustrationstema",
   "ed_zoom": "Detaljknapp",
