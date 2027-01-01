@@ -50,3 +50,8 @@ test("the scene follows what the card knows", () => {
   const size = (categories) => neighbourhoodScene({ night: false, uid: "t1", categories }).length;
   for (const category of ["events", "notices", "roadworks", "shops"]) assert.ok(size([category]) > size([]), category);
 });
+
+test("the ground bar keeps one plain colour: the veil behind the title stops above it", () => {
+  const veil = mod.NB_CSS.match(/\.banner \.scrim \{([^}]*)\}/)[1];
+  assert.match(veil, /inset: 0 0 max\(8px, 1\.539cqw\)/);
+});
