@@ -28,6 +28,7 @@ Bring local notices, new shops, roadworks and upcoming events together within a 
 
 - **Four categories**: notices, shops, roadworks and events
 - **Only what is near**: what lies beyond the radius is left out
+- The illustrated header shows a notice board with the notices of each category around, and a barrier when there are roadworks
 - Visual editor for both cards
 - Light and dark themes
 - 22 languages, those of Home Assistant; English is used for the others

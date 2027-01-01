@@ -35,12 +35,18 @@ test("charter: no filled buttons, 10 px tiles, 90 px banner, 40 px badge", () =>
   assert.ok(buttonTransparent && hoverTintOk && tileRadiusOk && bannerHeightOk && badgeSizeOk);
 });
 
-test("scenes render for all 3 layouts in day and night without round halos", () => {
-  for (const layout of ["feed", "radar", "calendar"]) {
-    for (const night of [false, true]) {
-      const svg = neighbourhoodScene({ layout, night, uid: "t1" });
-      assert.ok(svg.includes('viewBox="0 0 520 90"'));
-      assert.ok(!svg.includes("radialGradient"));
-    }
+test("the scene is drawn by day and by night, without round halos, and with ids of its own", () => {
+  for (const night of [false, true]) {
+    const svg = neighbourhoodScene({ night, uid: "t1", ...{ categories: ["events", "notices", "roadworks", "shops"] } });
+    assert.ok(svg.includes('viewBox="0 0 520 90"'));
+    assert.ok(!svg.includes("radialGradient"));
+    assert.ok(!/undefined|NaN|@/.test(svg));
+    assert.ok(svg.includes('id="t1-sky"') || svg.includes('id="t1sky"'));
+    assert.ok(!neighbourhoodScene({ night, uid: "t2", ...{ categories: ["events", "notices", "roadworks", "shops"] } }).includes('"t1'));
   }
+});
+
+test("the scene follows what the card knows", () => {
+  const size = (categories) => neighbourhoodScene({ night: false, uid: "t1", categories }).length;
+  for (const category of ["events", "notices", "roadworks", "shops"]) assert.ok(size([category]) > size([]), category);
 });

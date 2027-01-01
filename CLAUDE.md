@@ -68,6 +68,8 @@ This builds on other Home Assistant integrations, so keep the `## Supported inte
 ## Data
 - Never invent a reading: without a sensor or a value in the options, show a dash or leave the tile out.
 - An action writes to an entity of Home Assistant; its button is hidden when the entity is not configured.
+- The header's scene is one drawing for the three layouts (`scene.js`, helpers in `scene-kit.js`): it follows the state given
+  by the card, is kept per state, and its `.wide` parts leave on a narrow card.
 - `test/behaviour.test.mjs` checks the redraws, the scroll, the focus and the actions: keep it green.
 
 ## Source layout

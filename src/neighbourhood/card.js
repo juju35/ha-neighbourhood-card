@@ -86,6 +86,8 @@ export class NeighbourhoodCard extends CardBase {
     const dark = Boolean(hass.themes?.darkMode);
     const night = cfg.illustration_theme === "auto" ? dark : cfg.illustration_theme === "night";
     const items = filterItems(cfg, cfg.layout === "feed" ? this._cat : "all");
+    // The board shows every category around, whatever the filter.
+    const categories = [...new Set(filterItems(cfg).map((i) => i.category))].sort();
     const hasAlert = items.some((i) => i.category === "roadworks");
     const tone = hasAlert ? "alert" : "ok";
 
@@ -94,7 +96,7 @@ export class NeighbourhoodCard extends CardBase {
     const pillTxt = `${cfg.radius_km} km`;
 
     const header = `<header class="banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${tone}">
-      ${cfg.illustration ? `${neighbourhoodScene({ layout: cfg.layout, night, uid: this._uid })}<div class="scrim"></div>` : ""}
+      ${cfg.illustration ? `${neighbourhoodScene({ night, uid: this._uid, categories })}<div class="scrim"></div>` : ""}
       <div class="head">
         <div class="badge">${svgPath(NB_ICONS.home)}</div>
         <div class="titles">
