@@ -1,5 +1,6 @@
 import "./card-picker.js";
 import "./neighbourhood/i18n/strings.js";
+import "./neighbourhood/base.js";
 import "./neighbourhood/model.js";
 import "./neighbourhood/styles.js";
 import "./neighbourhood/scene.js";

@@ -3,13 +3,14 @@
 const LAYOUTS = new Set(["feed", "radar", "calendar"]);
 const CATEGORIES = new Set(["notices", "shops", "roadworks", "events"]);
 
+const rows = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object") : []);
+
 export function filterItems(config = {}, category = "all") {
   const radius = Math.max(0.2, Number(config.radius_km) || 2.0);
-  const items = Array.isArray(config.items) ? config.items : [];
-  return items
+  return rows(config.items)
     .map((it, idx) => {
       const cat = CATEGORIES.has(it.category) ? it.category : "notices";
-      const dist = Number(it.distance_km) || 0;
+      const dist = it.distance_km == null || !Number.isFinite(Number(it.distance_km)) ? null : Number(it.distance_km);
       const tone = cat === "roadworks" ? "alert" : cat === "events" ? "amber" : cat === "shops" ? "ok" : "idle";
       return {
         id: it.id || `nb-${idx}`,
@@ -21,8 +22,8 @@ export function filterItems(config = {}, category = "all") {
         tone,
       };
     })
-    .filter((it) => it.distanceKm <= radius && (category === "all" || it.category === category))
-    .sort((a, b) => a.distanceKm - b.distanceKm);
+    .filter((it) => (it.distanceKm == null || it.distanceKm <= radius) && (category === "all" || it.category === category))
+    .sort((a, b) => (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity) || 0);
 }
 
 export function normalizeConfig(config = {}) {
@@ -35,6 +36,6 @@ export function normalizeConfig(config = {}) {
     illustration: config.illustration !== false,
     illustration_theme: theme,
     zoom: config.zoom !== false,
-    items: Array.isArray(config.items) ? config.items : [],
+    items: rows(config.items),
   };
 }

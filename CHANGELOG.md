@@ -2,4 +2,9 @@
 
 ## 1.0.0 - 2026-12-31
 
-- Initial release with `feed`, `radar`, and `calendar` layouts, `custom:neighbourhood-mini-card`, visual editor, and 22-language i18n.
+### Features
+- **Neighbourhood card (`custom:neighbourhood-card`)** with three layouts: feed (`feed`), radar (`radar`), dates (`calendar`).
+- **Neighbourhood Mini card (`custom:neighbourhood-mini-card`)**: the illustrated header alone, and a button that unfolds the full card.
+- **Four categories**: notices, shops, roadworks and events.
+- **Only what is near**: what lies beyond the radius is left out.
+- **Visual editor** for both cards, light and dark themes, 22 languages.

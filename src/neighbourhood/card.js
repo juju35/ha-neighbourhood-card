@@ -1,20 +1,12 @@
+import { CardBase, esc } from "./base.js";
 import { NB_ICONS, neighbourhoodScene, svgPath, zoomButton } from "./scene.js";
 import { NB_CSS } from "./styles.js";
 import { filterItems, normalizeConfig } from "./model.js";
-import { STRINGS } from "./i18n/strings.js";
 
-export const nbWords = (h) => STRINGS[h?.language] || STRINGS[h?.language?.split("-")[0]] || STRINGS.en;
+export class NeighbourhoodCard extends CardBase {
+  static prefix = "nb";
+  static css = NB_CSS;
 
-export const esc = (v) =>
-  String(v ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-
-let uidSeq = 0;
-
-export class NeighbourhoodCard extends HTMLElement {
   static getStubConfig() {
     return {
       layout: "feed",
@@ -31,93 +23,40 @@ export class NeighbourhoodCard extends HTMLElement {
     return document.createElement("neighbourhood-card-editor");
   }
 
-  constructor() {
-    super();
-    this.attachShadow({ mode: "open" });
-    this._uid = `nb${++uidSeq}`;
-    this._content = null;
-    this._hassSig = null;
-    this._cat = "all";
-    this.open = false;
+  _normalize(config) {
+    return normalizeConfig(config);
   }
 
-  setConfig(config) {
-    this._config = normalizeConfig(config);
-    this._content = null;
-    if (this._config.zoom === false) this.open = false;
+  _configured() {
+    this._cat ??= "all";
+  }
+
+  _act(target) {
+    const cat = target.closest("[data-cat]")?.dataset.cat;
+    if (!cat) return;
+    this._cat = cat;
     this._render();
   }
 
-  set hass(hass) {
-    this._hass = hass;
-    if (!this._config) return;
-    const ids = [];
-    const sig = [hass?.language, Boolean(hass?.themes?.darkMode), ...ids.map((id) => hass?.states?.[id])];
-    if (this._hassSig && sig.length === this._hassSig.length && sig.every((v, i) => v === this._hassSig[i])) return;
-    this._hassSig = sig;
-    this._render();
-  }
-
-  get hass() {
-    return this._hass;
+  _km(it) {
+    return it.distanceKm == null ? "" : `${it.distanceKm.toLocaleString(this._hass?.language || "en")} km`;
   }
 
   getCardSize() {
     return this.mini && !this.open ? 2 : 5;
   }
 
-  connectedCallback() {
-    this._render();
-  }
-
-  disconnectedCallback() {
-  }
-
-  _fill(className, html) {
-    const content = `${className}\n${html}`;
-    if (content === this._content) return false;
-    this._content = content;
-    let card = this.shadowRoot.querySelector("ha-card");
-    if (!card) {
-      this.shadowRoot.innerHTML = `<style>${NB_CSS}</style><ha-card class="${className}">${html}</ha-card>`;
-      card = this.shadowRoot.querySelector("ha-card");
-      card.addEventListener("click", (ev) => {
-        const zoom = ev.target.closest(".zoom");
-        if (zoom) {
-          ev.stopPropagation();
-          this.open = !this.open;
-          this._render();
-          if (ev.detail === 0) this.shadowRoot.querySelector(".zoom")?.focus({ preventScroll: true });
-          return;
-        }
-        const f = ev.target.closest("button[data-cat]");
-        if (f) {
-          this._cat = f.dataset.cat;
-          this._render();
-        }
-      });
-      return true;
-    }
-    card.className = className;
-    card.innerHTML = html;
-    return true;
-  }
-
-  _t(key) {
-    return nbWords(this._hass)[key] ?? STRINGS.en[key] ?? key;
-  }
-
   _itemTile(it) {
     return `<div class="tile tone-${it.tone}">
       <div class="kv"><strong>${esc(it.title)}</strong><span class="sbadge">${esc(this._t(`cat_${it.category}`))}</span></div>
-      <div class="kv" style="margin-top:4px"><span>${esc(it.detail || it.date)}</span><span>${it.distanceKm} km</span></div>
+      <div class="kv" style="margin-top:4px"><span>${esc([it.detail, it.date].filter(Boolean).join(" · "))}</span><span>${this._km(it)}</span></div>
     </div>`;
   }
 
   _feedBody(items) {
     const cats = ["all", "notices", "shops", "roadworks", "events"];
     const bar = `<div class="filters">${cats
-      .map((c) => `<button type="button" data-cat="${c}" class="${this._cat === c ? "active" : ""}">${esc(this._t(`cat_${c}`))}</button>`)
+      .map((c) => `<button type="button" data-cat="${c}" aria-pressed="${this._cat === c}">${esc(this._t(`cat_${c}`))}</button>`)
       .join("")}</div>`;
     if (!items.length) return `${bar}<div class="empty">${esc(this._t("empty"))}</div>`;
     return `${bar}<div class="list">${items.map((it) => this._itemTile(it)).join("")}</div>`;
@@ -134,7 +73,7 @@ export class NeighbourhoodCard extends HTMLElement {
       .map(
         (it) => `<div class="tile tone-${it.tone}">
           <div class="kv"><strong>${esc(it.title)}</strong><span class="sbadge">${esc(it.date || "—")}</span></div>
-          <div class="kv" style="margin-top:4px"><span>${esc(this._t(`cat_${it.category}`))}</span><span>${it.distanceKm} km</span></div>
+          <div class="kv" style="margin-top:4px"><span>${esc(this._t(`cat_${it.category}`))}</span><span>${this._km(it)}</span></div>
         </div>`,
       )
       .join("")}</div>`;
