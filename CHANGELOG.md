@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+- A radius under 200 m is the one applied, and a wrong one is 2 km everywhere
+- A distance that is empty or negative is no longer shown as one
+
 ## 1.1.0 - 2027-01-01
 
 ### Features
