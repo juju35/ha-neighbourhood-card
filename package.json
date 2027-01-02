@@ -1,6 +1,6 @@
 {
   "name": "ha-neighbourhood-card",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Home Assistant Lovelace card bringing local notices, new shops, roadworks and events together within a radius",
   "type": "module",
   "main": "dist/neighbourhood-card.js",

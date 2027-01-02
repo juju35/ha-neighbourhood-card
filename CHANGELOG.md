@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.1 - 2027-01-02
 
 ### Fixes
 - A radius under 200 m is the one applied, and a wrong one is 2 km everywhere
